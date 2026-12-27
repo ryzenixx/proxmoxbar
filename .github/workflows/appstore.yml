@@ -9,7 +9,7 @@ permissions:
 jobs:
   upload:
     name: Build and upload to App Store Connect
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - name: Checkout main
@@ -18,13 +18,8 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Select the latest Xcode 26 (macOS 26 SDK)
-        run: |
-          set -euo pipefail
-          app="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
-          [ -n "$app" ] || { echo "::error::no Xcode 26 found on the runner"; exit 1; }
-          sudo xcode-select -s "$app"
-          xcodebuild -version
+      - name: Show toolchain
+        run: xcodebuild -version
 
       - name: Install the App Store Connect API key
         env:
