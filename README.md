@@ -36,7 +36,7 @@ In the Proxmox VE web interface:
 
 1. Under **Datacenter → Permissions → Roles**, create a role named `ProxmoxBar` with the privileges below.
 2. Under **Users**, create `proxmoxbar` in the Proxmox VE authentication server realm. Assign the role to that user at `/` with **Propagate** enabled.
-3. Under **API Tokens**, create a token for `proxmoxbar@pve`. With **Privilege Separation** enabled, grant the token the same role and scope. Alternatively, disable separation to inherit the dedicated user's permissions.
+3. Under **API Tokens**, create a token for `proxmoxbar@pve` and **uncheck Privilege Separation**, so the token inherits the role you gave the user. If you leave it checked, the token has no permissions of its own and ProxmoxBar connects without showing any machine until you also assign the role to the token.
 4. Copy the secret when Proxmox shows it. ProxmoxBar uses the token for API requests and stores the secret in the macOS Keychain.
 
 | Privilege | Used for |
