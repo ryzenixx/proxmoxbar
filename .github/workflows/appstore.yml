@@ -40,6 +40,10 @@ jobs:
         run: |
           set -euo pipefail
           key="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          # The store already has build 281, so it keeps its own counter: the number of commits.
+          build="$(git rev-list --count HEAD)"
+          echo "build number: $build"
+          [ "$build" -gt 281 ] || { echo "::error::build ${build} is not above 281"; exit 1; }
           xcodebuild archive \
             -project ProxmoxBar.xcodeproj \
             -scheme "ProxmoxBar MAS" \
@@ -48,7 +52,13 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath "$key" \
             -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CURRENT_PROJECT_VERSION="$build"
+          app="$RUNNER_TEMP/ProxmoxBar.xcarchive/Products/Applications/ProxmoxBar.app"
+          for plist in "$app/Contents/Info.plist" "$app"/Contents/PlugIns/*.appex/Contents/Info.plist; do
+            archived=$(plutil -extract CFBundleVersion raw "$plist")
+            [ "$archived" = "$build" ] || { echo "::error::$plist has build ${archived}"; exit 1; }
+          done
 
       - name: Export the App Store package
         env:
