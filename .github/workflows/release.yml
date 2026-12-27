@@ -72,9 +72,14 @@ jobs:
 
       - name: Run the tests
         run: |
-          set -o pipefail
+          set -euo pipefail
           xcodebuild -project "${APP_NAME}.xcodeproj" -scheme "$APP_NAME" \
-            -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
+            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/TestData" \
+            CODE_SIGNING_ALLOWED=NO build-for-testing
+          # Both variants are named ProxmoxBar.app, so the test host is given by path.
+          xcodebuild test-without-building \
+            -xctestrun "$(find "$RUNNER_TEMP/TestData/Build/Products" -name '*.xctestrun')" \
+            -destination 'platform=macOS'
 
       - name: Build
         run: |
