@@ -18,6 +18,6 @@ The direct-download edition uses Sparkle to check the public update feed and dow
 
 ## Contact
 
-For privacy questions, use the [project issue tracker](https://github.com/ryzenixx/proxmoxbar-macos/issues). For reports involving credentials or another security issue, use the [private reporting instructions](.github/SECURITY.md).
+For privacy questions, use the [project issue tracker](https://github.com/ryzenixx/proxmoxbar/issues). For reports involving credentials or another security issue, use the [private reporting instructions](.github/SECURITY.md).
 
 Last updated November 8, 2026.

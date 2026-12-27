@@ -4,7 +4,7 @@ Security fixes are made for the latest ProxmoxBar release in the 3.x series. Upg
 
 ## Report a vulnerability
 
-Use [GitHub's private reporting form](https://github.com/ryzenixx/proxmoxbar-macos/security/advisories/new) or email [hello@maelduret.com](mailto:hello@maelduret.com). Keep the details out of public issues while the report is being investigated.
+Use [GitHub's private reporting form](https://github.com/ryzenixx/proxmoxbar/security/advisories/new) or email [hello@maelduret.com](mailto:hello@maelduret.com). Keep the details out of public issues while the report is being investigated.
 
 Include the ProxmoxBar version, macOS version, relevant Proxmox VE version and the steps to reproduce the issue. Redact API tokens, credentials and other private details from logs and screenshots.
 

@@ -2,7 +2,7 @@
 
 Monitor your Proxmox VE servers and control VMs and containers from the macOS menu bar.
 
-[Mac App Store](https://apps.apple.com/app/proxmoxbar/id6800746122) · [Download DMG](https://github.com/ryzenixx/proxmoxbar-macos/releases/latest) · [Source](#build-from-source)
+[Mac App Store](https://apps.apple.com/app/proxmoxbar/id6800746122) · [Download DMG](https://github.com/ryzenixx/proxmoxbar/releases/latest) · [Source](#build-from-source)
 
 <p align="center">
   <img src=".github/assets/machines.png" alt="ProxmoxBar dashboard showing virtual machines and containers" width="320">
