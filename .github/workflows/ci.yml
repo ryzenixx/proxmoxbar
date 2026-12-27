@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build macOS apps
+    name: Test and build macOS apps
     runs-on: xcode-27
     timeout-minutes: 30
 
@@ -32,7 +32,29 @@ jobs:
 
       - name: Check formatting
         run: |
-          xcrun swift-format lint --strict --recursive ProxmoxBar ProxmoxBarWidget Shared
+          xcrun swift-format lint --strict --recursive ProxmoxBar ProxmoxBarWidget ProxmoxBarTests Shared
+
+      - name: Run the tests
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project ProxmoxBar.xcodeproj \
+            -scheme ProxmoxBar \
+            -destination 'platform=macOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -resultBundlePath "$RUNNER_TEMP/TestResults.xcresult" \
+            -onlyUsePackageVersionsFromResolvedFile \
+            CODE_SIGNING_ALLOWED=NO \
+            test
+
+      - name: Upload the test results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results
+          path: ${{ runner.temp }}/TestResults.xcresult
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Build both distribution variants
         run: |

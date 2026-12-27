@@ -20,7 +20,6 @@ concurrency:
 
 env:
   APP_NAME: ProxmoxBar
-  SPARKLE_TOOLS_VERSION: "2.9.5"
   TAG_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
 
 jobs:
@@ -47,8 +46,35 @@ jobs:
             exit 1
           }
 
+      - name: Build number must be higher than the last published one
+        run: |
+          set -euo pipefail
+          build=$(xcodebuild -project "${APP_NAME}.xcodeproj" -scheme "$APP_NAME" \
+            -showBuildSettings 2>/dev/null | awk -F' = ' '/ CURRENT_PROJECT_VERSION/ {print $2; exit}')
+          published=$(sed -n 's:.*<sparkle\:version>\([0-9]*\)</sparkle\:version>.*:\1:p' appcast.xml | head -n1)
+          echo "build=${build}  published=${published}"
+          [ -n "$published" ] || { echo "::error::no build number found in appcast.xml"; exit 1; }
+          [ "$build" -gt "$published" ] || {
+            echo "::error::CURRENT_PROJECT_VERSION ${build} must be above ${published}, or Sparkle will not offer the update"
+            exit 1
+          }
+
+      - name: Release notes must cover this version
+        run: |
+          set -euo pipefail
+          grep -qxF "## ${TAG_NAME#v}" RELEASE_NOTES.md || {
+            echo "::error::RELEASE_NOTES.md has no section for ${TAG_NAME#v}"
+            exit 1
+          }
+
       - name: Check formatting
         run: git ls-files -z -- '*.swift' | xargs -0 xcrun swift-format lint --strict
+
+      - name: Run the tests
+        run: |
+          set -o pipefail
+          xcodebuild -project "${APP_NAME}.xcodeproj" -scheme "$APP_NAME" \
+            -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
 
       - name: Build
         run: |
@@ -211,10 +237,18 @@ jobs:
           SPARKLE_PRIVATE_KEY: ${{ secrets.MACOS_SPARKLE_PRIVATE_KEY }}
         run: |
           set -euo pipefail
+          resolved="${APP_NAME}.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          version=$(python3 - "$resolved" <<'PY'
+          import json, sys
+          pins = json.load(open(sys.argv[1]))["pins"]
+          print(next(p["state"]["version"] for p in pins if p["identity"] == "sparkle"))
+          PY
+          )
+          echo "Sparkle tools ${version}"
           tools="${RUNNER_TEMP}/sparkle-tools"
           mkdir -p "$tools"
           curl -fsSL -o "${RUNNER_TEMP}/sparkle.tar.xz" \
-            "https://github.com/sparkle-project/Sparkle/releases/download/${SPARKLE_TOOLS_VERSION}/Sparkle-${SPARKLE_TOOLS_VERSION}.tar.xz"
+            "https://github.com/sparkle-project/Sparkle/releases/download/${version}/Sparkle-${version}.tar.xz"
           tar -xf "${RUNNER_TEMP}/sparkle.tar.xz" -C "$tools"
           bin="$(find "$tools" -type f -path '*/bin/generate_appcast' | head -n1)"
           [ -x "$bin" ] || { echo "::error::generate_appcast not found"; exit 1; }
