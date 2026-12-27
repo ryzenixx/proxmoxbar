@@ -4,3 +4,7 @@ CODE_SIGN_ENTITLEMENTS = ProxmoxBar/ProxmoxBarMAS.entitlements
 CONFIGURATION_BUILD_DIR = $(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/AppStore
 INFOPLIST_FILE = Configuration/AppStore-Info.plist
 SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) MAC_APP_STORE
+
+// Xcode picks the test host by product name, so Debug builds must not share ProxmoxBar.app.
+PRODUCT_MODULE_NAME = ProxmoxBar
+PRODUCT_NAME[config=Debug] = ProxmoxBar MAS
