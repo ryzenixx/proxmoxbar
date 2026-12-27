@@ -15,6 +15,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		F6600A4E30232DE0003199BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6600A3830232DDE003199BC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F6600A3F30232DDE003199BC;
+			remoteInfo = ProxmoxBar;
+		};
 		F601CD7B302C82AA00A8BEDD /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = F6600A3830232DDE003199BC /* Project object */;
@@ -66,6 +73,8 @@
 		068171F6AFCC48188868ADEF /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Shared.xcconfig"; sourceTree = "<group>"; };
 		7E88A7D55AE64E588B626C7C /* Widget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Widget-Info.plist"; sourceTree = "<group>"; };
 		DB516938CAD74861AACDB094 /* Widget.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Widget.xcconfig"; sourceTree = "<group>"; };
+		F6600A4D30232DE0003199BC /* ProxmoxBarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ProxmoxBarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1D7A40E5B1F4E0A9A3C6D21 /* Tests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Tests.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -82,6 +91,11 @@
 		89BBC811287D470BA6B31ABC /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		F6600A5030232DE0003199BC /* ProxmoxBarTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ProxmoxBarTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -105,6 +119,11 @@
 				F67C18883025DC3A00F46744 /* Sparkle in Frameworks */,
 			);
 		};
+		F6600A4A30232DE0003199BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -114,6 +133,7 @@
 				F6600A4230232DDE003199BC /* ProxmoxBar */,
 				F63436EA30291684008D367B /* ProxmoxBarWidget */,
 				F67C18863025DC3A00F46744 /* Frameworks */,
+				F6600A5030232DE0003199BC /* ProxmoxBarTests */,
 				89BBC811287D470BA6B31ABC /* Shared */,
 				74DF897490F24B70B18B35FF /* Configuration */,
 				F6600A4130232DDE003199BC /* Products */,
@@ -124,6 +144,7 @@
 			isa = PBXGroup;
 			children = (
 				F6600A4030232DDE003199BC /* ProxmoxBar.app */,
+				F6600A4D30232DE0003199BC /* ProxmoxBarTests.xctest */,
 				F63436E530291684008D367B /* ProxmoxBarWidgetExtension.appex */,
 				F601CD87302C82AA00A8BEDD /* ProxmoxBar MAS.app */,
 			);
@@ -148,6 +169,7 @@
 				424C282E98D2440C83D40D16 /* Direct-Info.plist */,
 				B90D4CD9EF2D4822B42F4F0D /* Direct.xcconfig */,
 				068171F6AFCC48188868ADEF /* Shared.xcconfig */,
+				C1D7A40E5B1F4E0A9A3C6D21 /* Tests.xcconfig */,
 				7E88A7D55AE64E588B626C7C /* Widget-Info.plist */,
 				DB516938CAD74861AACDB094 /* Widget.xcconfig */,
 			);
@@ -227,6 +249,27 @@
 			productReference = F6600A4030232DDE003199BC /* ProxmoxBar.app */;
 			productType = "com.apple.product-type.application";
 		};
+		F6600A4C30232DE0003199BC /* ProxmoxBarTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F6600A6230232DE0003199BC /* Build configuration list for PBXNativeTarget "ProxmoxBarTests" */;
+			buildPhases = (
+				F6600A4930232DE0003199BC /* Sources */,
+				F6600A4A30232DE0003199BC /* Frameworks */,
+				F6600A4B30232DE0003199BC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F6600A4F30232DE0003199BC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F6600A5030232DE0003199BC /* ProxmoxBarTests */,
+			);
+			name = ProxmoxBarTests;
+			productName = ProxmoxBarTests;
+			productReference = F6600A4D30232DE0003199BC /* ProxmoxBarTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -242,6 +285,10 @@
 					};
 					F6600A3F30232DDE003199BC = {
 						CreatedOnToolsVersion = 27.0;
+					};
+					F6600A4C30232DE0003199BC = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = F6600A3F30232DDE003199BC;
 					};
 				};
 			};
@@ -265,6 +312,7 @@
 				F6600A3F30232DDE003199BC /* ProxmoxBar */,
 				F63436E430291684008D367B /* ProxmoxBarWidgetExtension */,
 				F601CD79302C82AA00A8BEDD /* ProxmoxBar MAS */,
+				F6600A4C30232DE0003199BC /* ProxmoxBarTests */,
 			);
 		};
 /* End PBXProject section */
@@ -281,6 +329,11 @@
 			);
 		};
 		F6600A3E30232DDE003199BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		F6600A4B30232DE0003199BC /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -303,6 +356,11 @@
 			files = (
 			);
 		};
+		F6600A4930232DE0003199BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -315,6 +373,11 @@
 			isa = PBXTargetDependency;
 			target = F63436E430291684008D367B /* ProxmoxBarWidgetExtension */;
 			targetProxy = F63436F430291685008D367B /* PBXContainerItemProxy */;
+		};
+		F6600A4F30232DE0003199BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F6600A3F30232DDE003199BC /* ProxmoxBar */;
+			targetProxy = F6600A4E30232DE0003199BC /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -384,6 +447,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -478,6 +542,20 @@
 			};
 			name = Release;
 		};
+		F6600A6330232DE0003199BC /* Debug configuration for PBXNativeTarget "ProxmoxBarTests" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C1D7A40E5B1F4E0A9A3C6D21 /* Tests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		F6600A6430232DE0003199BC /* Release configuration for PBXNativeTarget "ProxmoxBarTests" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C1D7A40E5B1F4E0A9A3C6D21 /* Tests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -510,6 +588,14 @@
 			buildConfigurations = (
 				F6600A6030232DE0003199BC /* Debug configuration for PBXNativeTarget "ProxmoxBar" */,
 				F6600A6130232DE0003199BC /* Release configuration for PBXNativeTarget "ProxmoxBar" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		F6600A6230232DE0003199BC /* Build configuration list for PBXNativeTarget "ProxmoxBarTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6600A6330232DE0003199BC /* Debug configuration for PBXNativeTarget "ProxmoxBarTests" */,
+				F6600A6430232DE0003199BC /* Release configuration for PBXNativeTarget "ProxmoxBarTests" */,
 			);
 			defaultConfigurationName = Release;
 		};

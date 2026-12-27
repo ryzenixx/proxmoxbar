@@ -1,15 +1,18 @@
 # Contributing
 
-Open an [issue](https://github.com/ryzenixx/proxmoxbar-macos/issues) for a bug or feature request. Report vulnerabilities through the [private security channel](.github/SECURITY.md).
+Open an [issue](https://github.com/ryzenixx/proxmoxbar/issues) for a bug or feature request. Report vulnerabilities through the [private security channel](.github/SECURITY.md).
 
 ## Build locally
 
 Use Xcode 27 or later. Open `ProxmoxBar.xcodeproj`, select **ProxmoxBar** and run. The dashboard demo is available before a server is configured. For networking changes, use a development Proxmox VE server with a dedicated API token.
 
-Run the formatter check and compile both variants before opening a pull request:
+Run the formatter check, the tests and both builds before opening a pull request:
 
 ```sh
-xcrun swift-format lint --strict --recursive ProxmoxBar ProxmoxBarWidget Shared
+xcrun swift-format lint --strict --recursive ProxmoxBar ProxmoxBarWidget ProxmoxBarTests Shared
+
+xcodebuild -project ProxmoxBar.xcodeproj -scheme ProxmoxBar \
+  -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
 
 for scheme in ProxmoxBar 'ProxmoxBar MAS'; do
   xcodebuild -project ProxmoxBar.xcodeproj -scheme "$scheme" \
@@ -31,6 +34,7 @@ done
 | `ProxmoxBar/Persistence` | Server configuration, preferences and Keychain |
 | `ProxmoxBar/System` | macOS integrations and Sparkle adapter |
 | `ProxmoxBar/Resources` | App icons and asset catalog |
+| `ProxmoxBarTests` | Unit tests, run inside the app without starting its monitoring |
 | `ProxmoxBarWidget` | Widget extension, configuration intent and timeline |
 | `Shared/Components` | Usage meter and percentage formatting |
 | `Shared/WidgetData` | Snapshot format and App Group storage |
