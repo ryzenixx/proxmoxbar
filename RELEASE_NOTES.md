@@ -1,3 +1,15 @@
+## 3.0.3
+
+This update makes machine actions and server connections safer. Your servers and tokens are kept.
+
+- Actions always go to the server on screen, even if you switch servers while one is starting. ProxmoxBar checks the machine again right before acting and follows it if it moved to another node.
+- A machine shows its new state only once Proxmox confirms it. Task warnings and unconfirmed results are now reported.
+- When you have approved a server's certificate, any different certificate is refused before your token is sent.
+- A server is saved only after a successful connection, and stored servers that cannot be read are never overwritten.
+- Settings and Quit are available before you add a server.
+- Explore the app with sample data before connecting a server.
+- Storage with an unknown status is labelled as such and left out of the total.
+
 ## 3.0.2
 
 The dashboard uses less vertical space for its header, leaving more room for the machine and storage lists.
